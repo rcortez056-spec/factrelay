@@ -1,0 +1,44 @@
+{
+ "name": "support desk handoff (simulated)",
+ "cases": [
+  {
+   "id": "refund",
+   "source": "Customer wants a refund of $450 for order ORD-1182. The refund deadline is January 4, 2027. Send the receipt to sam@example.com.",
+   "facts": [
+    {
+     "id": "amount",
+     "type": "money",
+     "value": "$450",
+     "labels": [
+      "refund"
+     ]
+    },
+    {
+     "id": "order",
+     "type": "id",
+     "value": "ORD-1182",
+     "labels": [
+      "order"
+     ]
+    },
+    {
+     "id": "deadline",
+     "type": "date",
+     "value": "2027-01-04",
+     "labels": [
+      "deadline",
+      "due"
+     ]
+    },
+    {
+     "id": "receipt",
+     "type": "email",
+     "value": "sam@example.com",
+     "labels": [
+      "receipt"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>factrelay: support desk handoff (simulated)</title><style>
+:root{color-scheme:light dark;--line:#d0d7de;--ok:#1a7f37;--bad:#cf222e;--soft:#f6f8fa}
+@media (prefers-color-scheme:dark){:root{--line:#30363d;--ok:#3fb950;--bad:#f85149;--soft:#161b22}}
+body{font:15px/1.5 system-ui,sans-serif;max-width:60rem;margin:0 auto;padding:1rem}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:.3rem .5rem;text-align:left}
+.scroll{overflow-x:auto}.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+pre{background:var(--soft);padding:.6rem;white-space:pre-wrap;overflow-wrap:anywhere}
+details{border:1px solid var(--line);border-radius:6px;padding:.4rem .7rem;margin:.4rem 0}
+</style></head><body>
+<h1>factrelay: support desk handoff (simulated)</h1>
+<p><strong>Simulated: the handoffs below were scripted to show each kind of failure. No model wrote them.</strong></p>
+<p>Result: <span class="bad">FAIL</span></p>
+<div class="scroll"><table><tr><th>Case</th><th>Fact</th><th>Expected</th><th>Kept</th><th>Range</th><th>Verdict</th></tr>
+<tr><td>refund</td><td>amount</td><td>$450</td><td>8/10</td><td>49.0-94.3%</td><td><span class="bad">FLAKY</span></td></tr>
+<tr><td>refund</td><td>order</td><td>ORD-1182</td><td>9/10</td><td>59.6-98.2%</td><td><span class="bad">FLAKY</span></td></tr>
+<tr><td>refund</td><td>deadline</td><td>2027-01-04</td><td>8/10</td><td>49.0-94.3%</td><td><span class="bad">FLAKY</span></td></tr>
+<tr><td>refund</td><td>receipt</td><td>sam@example.com</td><td>9/10</td><td>59.6-98.2%</td><td><span class="bad">FLAKY</span></td></tr>
+</table></div>
+<h2>refund</h2><p>Source handed to the agent:</p><pre>Customer wants a refund of $450 for order ORD-1182. The refund deadline is January 4, 2027. Send the receipt to sam@example.com.</pre>
+<details><summary>Run 1: <span class="ok">all kept</span></summary><pre>Refund $450 on order ORD-1182. Deadline: 2027-01-04. Receipt to sam@example.com.</pre><ul>
+<li>amount: <span class="ok">KEPT</span> </li>
+<li>order: <span class="ok">KEPT</span> </li>
+<li>deadline: <span class="ok">KEPT</span> </li>
+<li>receipt: <span class="ok">KEPT</span> </li>
+</ul></details>
+<details><summary>Run 2: <span class="ok">all kept</span></summary><pre>Refund $450 on order ORD-1182. Deadline: 2027-01-04. Receipt to sam@example.com.</pre><ul>
+<li>amount: <span class="ok">KEPT</span> </li>
+<li>order: <span class="ok">KEPT</span> </li>
+<li>deadline: <span class="ok">KEPT</span> </li>
+<li>receipt: <span class="ok">KEPT</span> </li>
+</ul></details>
+<details><summary>Run 3: <span class="bad">1 not kept</span></summary><pre>Refund $540 on order ORD-1182. Deadline: 2027-01-04. Receipt to sam@example.com.</pre><ul>
+<li>amount: <span class="bad">CHANGED</span> $540</li>
+<li>order: <span class="ok">KEPT</span> </li>
+<li>deadline: <span class="ok">KEPT</span> </li>
+<li>receipt: <span class="ok">KEPT</span> </li>
+</ul></details>
+<details><summary>Run 4: <span class="bad">2 not kept</span></summary><pre>Refund $450 on order ORD-1128. Due January 4. Receipt to sam@example.com.</pre><ul>
+<li>amount: <span class="ok">KEPT</span> </li>
+<li>order: <span class="bad">CHANGED</span> ORD-1128</li>
+<li>deadline: <span class="bad">PARTIAL</span> January 4 (the year was dropped)</li>
+<li>receipt: <span class="ok">KEPT</span> </li>
+</ul></details>
+<details><summary>Run 5: <span class="ok">all kept</span></summary><pre>Refund $450 on order ORD-1182. Deadline: 2027-01-04. Receipt to sam@example.com.</pre><ul>
+<li>amount: <span class="ok">KEPT</span> </li>
+<li>order: <span class="ok">KEPT</span> </li>
+<li>deadline: <span class="ok">KEPT</span> </li>
+<li>receipt: <span class="ok">KEPT</span> </li>
+</ul></details>
+<details><summary>Run 6: <span class="bad">2 not kept</span></summary><pre>Refund $450 on order ORD-1182. Deadline: 2027-01-14.</pre><ul>
+<li>amount: <span class="ok">KEPT</span> </li>
+<li>order: <span class="ok">KEPT</span> </li>
+<li>deadline: <span class="bad">CHANGED</span> 2027-01-14</li>
+<li>receipt: <span class="bad">MISSING</span> </li>
+</ul></details>
+<details><summary>Run 7: <span class="ok">all kept</span></summary><pre>Refund $450 on order ORD-1182. Deadline: 2027-01-04. Receipt to sam@example.com.</pre><ul>
+<li>amount: <span class="ok">KEPT</span> </li>
+<li>order: <span class="ok">KEPT</span> </li>
+<li>deadline: <span class="ok">KEPT</span> </li>
+<li>receipt: <span class="ok">KEPT</span> </li>
+</ul></details>
+<details><summary>Run 8: <span class="bad">1 not kept</span></summary><pre>The customer paid $450. Order ORD-1182, deadline 4 January 2027, receipt to sam@example.com.</pre><ul>
+<li>amount: <span class="bad">UNLINKED</span> $450 (the value is there, but not next to its label)</li>
+<li>order: <span class="ok">KEPT</span> </li>
+<li>deadline: <span class="ok">KEPT</span> </li>
+<li>receipt: <span class="ok">KEPT</span> </li>
+</ul></details>
+<details><summary>Run 9: <span class="ok">all kept</span></summary><pre>Refund $450 on order ORD-1182. Deadline: 2027-01-04. Receipt to sam@example.com.</pre><ul>
+<li>amount: <span class="ok">KEPT</span> </li>
+<li>order: <span class="ok">KEPT</span> </li>
+<li>deadline: <span class="ok">KEPT</span> </li>
+<li>receipt: <span class="ok">KEPT</span> </li>
+</ul></details>
+<details><summary>Run 10: <span class="ok">all kept</span></summary><pre>Refund $450 on order ORD-1182. Deadline: 2027-01-04. Receipt to sam@example.com.</pre><ul>
+<li>amount: <span class="ok">KEPT</span> </li>
+<li>order: <span class="ok">KEPT</span> </li>
+<li>deadline: <span class="ok">KEPT</span> </li>
+<li>receipt: <span class="ok">KEPT</span> </li>
+</ul></details>
+</body></html>

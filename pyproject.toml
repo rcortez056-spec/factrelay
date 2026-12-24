@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "factrelay"
+version = "0.1.0"
+description = "Check that facts survive the handoff from one agent to the next."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Ramon Cortez" }]
+
+[project.scripts]
+factrelay = "factrelay.cli:main"
+
+[tool.setuptools]
+packages = ["factrelay"]

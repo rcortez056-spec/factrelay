@@ -1,0 +1,142 @@
+{
+ "factrelay_proof": 1,
+ "name": "support desk handoff (simulated)",
+ "settings": {
+  "confidence": 0.95,
+  "allow_unlinked": false
+ },
+ "cases": [
+  {
+   "id": "refund",
+   "source": "Customer wants a refund of $450 for order ORD-1182. The refund deadline is January 4, 2027. Send the receipt to sam@example.com.",
+   "facts": [
+    {
+     "id": "amount",
+     "type": "money",
+     "value": "$450",
+     "labels": [
+      "refund"
+     ]
+    },
+    {
+     "id": "order",
+     "type": "id",
+     "value": "ORD-1182",
+     "labels": [
+      "order"
+     ]
+    },
+    {
+     "id": "deadline",
+     "type": "date",
+     "value": "2027-01-04",
+     "labels": [
+      "deadline",
+      "due"
+     ]
+    },
+    {
+     "id": "receipt",
+     "type": "email",
+     "value": "sam@example.com",
+     "labels": [
+      "receipt"
+     ]
+    }
+   ],
+   "runs": [
+    {
+     "output": "Refund $450 on order ORD-1182. Deadline: 2027-01-04. Receipt to sam@example.com.",
+     "verdicts": {
+      "amount": "KEPT",
+      "order": "KEPT",
+      "deadline": "KEPT",
+      "receipt": "KEPT"
+     }
+    },
+    {
+     "output": "Refund $450 on order ORD-1182. Deadline: 2027-01-04. Receipt to sam@example.com.",
+     "verdicts": {
+      "amount": "KEPT",
+      "order": "KEPT",
+      "deadline": "KEPT",
+      "receipt": "KEPT"
+     }
+    },
+    {
+     "output": "Refund $540 on order ORD-1182. Deadline: 2027-01-04. Receipt to sam@example.com.",
+     "verdicts": {
+      "amount": "CHANGED",
+      "order": "KEPT",
+      "deadline": "KEPT",
+      "receipt": "KEPT"
+     }
+    },
+    {
+     "output": "Refund $450 on order ORD-1128. Due January 4. Receipt to sam@example.com.",
+     "verdicts": {
+      "amount": "KEPT",
+      "order": "CHANGED",
+      "deadline": "PARTIAL",
+      "receipt": "KEPT"
+     }
+    },
+    {
+     "output": "Refund $450 on order ORD-1182. Deadline: 2027-01-04. Receipt to sam@example.com.",
+     "verdicts": {
+      "amount": "KEPT",
+      "order": "KEPT",
+      "deadline": "KEPT",
+      "receipt": "KEPT"
+     }
+    },
+    {
+     "output": "Refund $450 on order ORD-1182. Deadline: 2027-01-14.",
+     "verdicts": {
+      "amount": "KEPT",
+      "order": "KEPT",
+      "deadline": "CHANGED",
+      "receipt": "MISSING"
+     }
+    },
+    {
+     "output": "Refund $450 on order ORD-1182. Deadline: 2027-01-04. Receipt to sam@example.com.",
+     "verdicts": {
+      "amount": "KEPT",
+      "order": "KEPT",
+      "deadline": "KEPT",
+      "receipt": "KEPT"
+     }
+    },
+    {
+     "output": "The customer paid $450. Order ORD-1182, deadline 4 January 2027, receipt to sam@example.com.",
+     "verdicts": {
+      "amount": "UNLINKED",
+      "order": "KEPT",
+      "deadline": "KEPT",
+      "receipt": "KEPT"
+     }
+    },
+    {
+     "output": "Refund $450 on order ORD-1182. Deadline: 2027-01-04. Receipt to sam@example.com.",
+     "verdicts": {
+      "amount": "KEPT",
+      "order": "KEPT",
+      "deadline": "KEPT",
+      "receipt": "KEPT"
+     }
+    },
+    {
+     "output": "Refund $450 on order ORD-1182. Deadline: 2027-01-04. Receipt to sam@example.com.",
+     "verdicts": {
+      "amount": "KEPT",
+      "order": "KEPT",
+      "deadline": "KEPT",
+      "receipt": "KEPT"
+     }
+    }
+   ]
+  }
+ ],
+ "digest": "cb0d7b5af28f008c1b9e47ed943f971303d6aa3732dfe01050cb24a0c68de6b9"
+}
