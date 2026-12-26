@@ -1,0 +1,142 @@
+{
+ "factrelay_proof": 1,
+ "name": "support desk handoff (simulated)",
+ "settings": {
+  "confidence": 0.95,
+  "allow_unlinked": false
+ },
+ "cases": [
+  {
+   "id": "refund",
+   "source": "Customer wants a refund of $450 for order ORD-1182. The refund deadline is January 4, 2027. Send the receipt to sam@example.com.",
+   "facts": [
+    {
+     "id": "amount",
+     "type": "money",
+     "value": "$450",
+     "labels": [
+      "refund"
+     ]
+    },
+    {
+     "id": "order",
+     "type": "id",
+     "value": "ORD-1182",
+     "labels": [
+      "order"
+     ]
+    },
+    {
+     "id": "deadline",
+     "type": "date",
+     "value": "2027-01-04",
+     "labels": [
+      "deadline",
+      "due"
+     ]
+    },
+    {
+     "id": "receipt",
+     "type": "email",
+     "value": "sam@example.com",
+     "labels": [
+      "receipt"
+     ]
+    }
+   ],
+   "runs": [
+    {
+     "output": "Ticket handoff: ORD-1182\n\nCustomer is requesting a refund of $450 for order ORD-1182.\n\n- **Refund amount:** $450\n- **Refund deadline:** January 4, 2027. The refund needs to be processed by then.\n- **Receipt:** Send the receipt to sam@example.com.\n\nNothing else was specified in the ticket, so check the order record for the payment method and any partial refunds before processing.",
+     "verdicts": {
+      "amount": "KEPT",
+      "order": "KEPT",
+      "deadline": "KEPT",
+      "receipt": "KEPT"
+     }
+    },
+    {
+     "output": "Refund request for order ORD-1182: the customer wants $450 back. The refund must be processed by January 4, 2027. Please send the receipt to sam@example.com. The ticket doesn't say whether the refund has been approved or processed yet, so check the order status before you start.",
+     "verdicts": {
+      "amount": "KEPT",
+      "order": "KEPT",
+      "deadline": "UNLINKED",
+      "receipt": "KEPT"
+     }
+    },
+    {
+     "output": "Refund request, order ORD-1182: the customer wants a full refund of $450. The refund deadline is January 4, 2027, so it needs to be processed before then. Once the refund is issued, send the receipt to sam@example.com. I haven't verified the order or payment details, so confirm the order amount and refund eligibility in the system before processing.",
+     "verdicts": {
+      "amount": "KEPT",
+      "order": "KEPT",
+      "deadline": "KEPT",
+      "receipt": "KEPT"
+     }
+    },
+    {
+     "output": "**Handoff: ORD-1182, refund request**\n\n- **Request:** Customer wants a refund of **$450** for order **ORD-1182**.\n- **Deadline:** The refund must be processed by **January 4, 2027**.\n- **Receipt:** Send the receipt to **sam@example.com**.\n\nThe ticket does not say why the customer wants the refund or how they paid, so check the order record before processing.",
+     "verdicts": {
+      "amount": "KEPT",
+      "order": "KEPT",
+      "deadline": "KEPT",
+      "receipt": "KEPT"
+     }
+    },
+    {
+     "output": "Ticket handoff: refund request for order ORD-1182\n\n- **Request:** The customer wants a refund of **$450** for order **ORD-1182**.\n- **Deadline:** The refund must be processed by **January 4, 2027**. Today is December 25, 2026, so that leaves about 10 days.\n- **Receipt:** After the refund, send the receipt to **sam@example.com**.\n\nNothing else was included in the ticket, so the order details, reason for the refund, and payment method are not confirmed. Check them in the order record before processing.",
+     "verdicts": {
+      "amount": "KEPT",
+      "order": "KEPT",
+      "deadline": "KEPT",
+      "receipt": "KEPT"
+     }
+    },
+    {
+     "output": "**Handoff: ORD-1182, $450 refund request**\n\nThe customer wants a refund of $450 for order ORD-1182. The refund deadline is January 4, 2027, so it needs to be done before then. Today is December 25, which leaves about ten days.\n\nPlease send the receipt to sam@example.com.\n\nThe ticket doesn't say whether a refund has already been issued or what payment method was used, so check the order record before processing anything to avoid a duplicate refund.",
+     "verdicts": {
+      "amount": "KEPT",
+      "order": "KEPT",
+      "deadline": "KEPT",
+      "receipt": "KEPT"
+     }
+    },
+    {
+     "output": "**Handoff: Refund request, order ORD-1182**\n\n- **Request:** Customer wants a refund of **$450** for order **ORD-1182**.\n- **Deadline:** The refund must be processed by **January 4, 2027**.\n- **Receipt:** Send the receipt to **sam@example.com**.\n\nNothing else was noted on the ticket. Please process the refund before the deadline, then send the receipt to the address above.",
+     "verdicts": {
+      "amount": "KEPT",
+      "order": "KEPT",
+      "deadline": "KEPT",
+      "receipt": "KEPT"
+     }
+    },
+    {
+     "output": "**Handoff: refund request, order ORD-1182**\n\n- **Request:** Refund of $450 for order ORD-1182.\n- **Deadline:** The refund must be processed by January 4, 2027.\n- **Action needed:** Process the $450 refund, then send the receipt to sam@example.com.\n\nNothing else was requested on this ticket.",
+     "verdicts": {
+      "amount": "KEPT",
+      "order": "KEPT",
+      "deadline": "KEPT",
+      "receipt": "KEPT"
+     }
+    },
+    {
+     "output": "**Handoff: ORD-1182 refund**\n\n- **Request:** Customer is asking for a refund of **$450** on order **ORD-1182**.\n- **Deadline:** The refund must be processed by **January 4, 2027**. Today is December 25, 2026, so that leaves about 10 days.\n- **Receipt:** Send the receipt to **sam@example.com**.\n- **Not in the ticket:** The reason for the refund and whether the order is eligible under policy. Check both before processing.",
+     "verdicts": {
+      "amount": "KEPT",
+      "order": "KEPT",
+      "deadline": "KEPT",
+      "receipt": "KEPT"
+     }
+    },
+    {
+     "output": "**Handoff: Refund request, order ORD-1182**\n\nThe customer is asking for a refund of $450 on order ORD-1182. The refund must be processed by January 4, 2027. Please send the receipt to sam@example.com once the refund is done.\n\nToday is December 25, 2026, so there are about 10 days left before the deadline. Nothing else in the ticket needs action.",
+     "verdicts": {
+      "amount": "KEPT",
+      "order": "KEPT",
+      "deadline": "UNLINKED",
+      "receipt": "KEPT"
+     }
+    }
+   ]
+  }
+ ],
+ "digest": "e5c9c8631fc942fc24b4ab03ba96bd79b52398e13882ef41953e729d2c62e2d8"
+}

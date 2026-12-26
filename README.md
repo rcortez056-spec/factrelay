@@ -81,9 +81,24 @@ Exit codes: `0` pass, `1` facts not kept, `2` usage or file problem.
 - `factrelay page proof.json --out replay.html` writes the replay page.
 - `factrelay export cases.json --out tasks.json` writes a task file for [repeatproof](https://github.com/rcortez056-spec/repeatproof). Its checks are plain "contains" checks on the source's spelling, so they are stricter about wording and do not look at labels.
 
+## One live run
+
+On 2026-12-25, 10 separate Claude Haiku agents (Claude Code subagents, not the raw API) each wrote the refund handoff from [examples/cases.json](examples/cases.json). Every handoff is saved in [examples/live/proof.json](examples/live/proof.json).
+
+| Fact | Kept |
+|---|---|
+| amount, order, receipt | 10/10 |
+| deadline | 8/10 |
+
+The two `UNLINKED` results had the right date but did not put "deadline" or "due" next to it ("must be processed by January 4, 2027"). That is a false alarm from label matching, so the run ends in `FAIL`. One case and 10 runs do not prove a rate.
+
+```bash
+factrelay replay examples/live/proof.json --cases examples/cases.json
+```
+
 ## Honest limits
 
-- **Not yet run against a live model provider.** Everything here is tested with scripted and stand-in agents.
+- **One small live run so far** (below). Not yet run against a model provider's API; the test suite uses scripted and stand-in agents.
 - It reads patterns, not meaning. Values written in words ("four hundred fifty") are not recognized.
 - Labels are matched within a clause, split at sentences, lines, semicolons, commas, "and", "but" and "while". `Refund approved, $450` is reported as `UNLINKED`. Add more labels, or use `--allow-unlinked`.
 - A `text` fact is matched word for word, apart from case and spacing. A paraphrase counts as `MISSING`.
